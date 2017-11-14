@@ -1,0 +1,1 @@
+AppImageUpdate -- the best ever way to update software!
