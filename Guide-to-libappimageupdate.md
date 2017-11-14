@@ -1,4 +1,4 @@
-# How to use libappimageupdate in other applications
+# Guide to libappimageupdate -- or: How to use libappimageupdate
 
 libappimageupdate, the core library of AppImageUpdate, can be used by other applications. This is a guide how to consume it when using Git and CMake. Furthermore, some potential use cases are shown, including code examples.
 
