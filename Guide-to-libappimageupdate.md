@@ -6,7 +6,7 @@ libappimageupdate, the core library of AppImageUpdate, can be used by other appl
 
 This guide does not cover all possible use cases yet. It is in *draft state* at the moment. The following use cases that are not yet covered have been discussed:
 
-  * update current AppImage from within an application
+  * self-updating AppImage with native UI integration
     * candidates:
       * [Subsurface](https://github.com/Subsurface-divelog/subsurface/) -- @dirkhh expressed interest in this
 
