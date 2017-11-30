@@ -26,6 +26,7 @@ Some applications, e.g., ones with remote components (server-side APIs, game ser
 
 However, this variant has a few disadvantages that should be considered before implementing it. First of all, by not asking for the users' consent, the user might be taken by surprise, which is a big downer especially when users are forced to use a slow connection to the Internet, they may have to plan updates to take place over night etc. Enforcing an update on application startup resp. performing it while the application is running ruins their user experience. To sum up, this method should *only* be considered if there is an absolute need for it.
 
+We recommend to ask the user whether the application should search for updates whenever the application detects that a) a large timespan has passed since it was built, or b) if it encounters issues
 
 ## User Controlled Updates
 
@@ -43,6 +44,8 @@ One advantage of the AppImage format is that it gives full control to applicatio
 * Ask the user for permission before doing version checks. Many open source users value privacy highly and don't appreciate the "phone home" aspect of forced version checks, which effectively are a form of tracking
 * The update should ideally be nicely integrated into the GUI of your application, using whatever GUI toolkit you are using. We are interested in getting libraries for popular GUI toolkits like Qt, Gkt+ 2 and 3, WxWidgets, etc. - so if you implement this, please share with the world
 * During the update process, your application should remain fully usable (this works because the original file is not changed by the update process; instead a new file with the new version is placed next to the original one)
+* Releases should always update to releases, nightlies always to nightlies, etc. ("channels")
+* Whenever the application encounters issues (e.g., a crash reporter comes up) it could ask the user to check for updates, and accept bug reports only if no newer version is available in the channel
 
 ## Using libappimageupdate to Provide a Native Update User Interface
 
