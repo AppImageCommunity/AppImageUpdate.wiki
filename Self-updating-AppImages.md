@@ -1,5 +1,11 @@
 Many AppImage users requested a feature other software distribution systems [have had for many years](https://sparkle-project.org/): An app should be able to update itself. Using the new `AppImageUpdate` and `libappimageupdate`, this becomes even easier than ever before.
 
+## User stories
+
+John: "I am running stock Ubuntu and downloaded Transmission.AppImage. Like on the Mac, I would like to be able to update the application from within itself - I know this feature from the Mac where Transmission uses the Sparkle Framework"
+
+Jane: "I am running an AppImage-enabled distribution that comes with a software center that takes care of keeping all my AppImages updated for me. I should have the option to also check for updates from within the application, but this should not interfere with the software center.
+
 ## Update Concepts
 
 When talking about self-updating software, there's a few similar, but different in detail, concepts to consider:
