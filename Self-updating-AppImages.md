@@ -1,5 +1,4 @@
-Many users of AppImage requested a feature other software distribution systems have had for many years: An app should be able to update itself. Using the new AppImageUpdate and libappimageupdate, this becomes even easier than ever before.
-
+Many AppImage users requested a feature other software distribution systems [have had for many years](https://sparkle-project.org/): An app should be able to update itself. Using the new `AppImageUpdate` and `libappimageupdate`, this becomes even easier than ever before.
 
 ## Update Concepts
 
@@ -9,7 +8,7 @@ When talking about self-updating software, there's a few similar, but different 
           - either during application startup (ensures latest version, but the user might get distracted when forced to wait for more than a few minutes for the update to complete before the application finally starts up)
           - on termination (a little more user friendly, as the application starts up immediately)
           - or in the background, while the application is running
-  - user controlled self updates
+  - user-triggered self updates
         - application performs update check and asks user whether to upgrade
       - can be done both on application startup or termination, similar to fully automatic updates
     - fully manual updates with user triggered update check
@@ -28,22 +27,33 @@ A more user friendly approach is to inform a user about a new version and ask th
 
 The most widely used implementations are to either check for updates on application startup, notify the user immediately (with a modal dialog), and ask them whether to perform an update or start the application. This is not very user friendly, and suffers from the same problems as the automatic self updates before application startup. More user friendly approaches allow the application to start up and draw the user interface, and then check for updates and ask the user whether to update (some implementations even perform updates in the background, and due to how AppImages work (being sold single files per application which are replaced by new files by AppImageUpdate), this becomes possible without any modification). After completing the update, next time the application is started, the new version will be displayed. Additional to that, the application can ask the user whether to restart immediately after the update completed.
 
+## Recommended user experience
+
+One advantage of the AppImage format is that it gives full control to application authors over the end user experience. Hence, using AppImage and AppImageUpdate, application authors can implement almost any of the schemes outlined above. In order to maintain a consistent and positive user experience with AppImages and AppImageUpdate, we recommend application authors to follow the following __Golden Rules__:
+
+* Never download updates without the user's explicit consent, be it in the form of per-update consent, or, optionally, opt-in consent for automatic updates. Thanks for not killing users' mobile data plans by downloading stuff without asking
+* Respect global flags for __"do not check for new versions"__ and __"do not attempt to update". The user may be running a central updating daemon that manages updates for the whole system, in which case any and all attempts to update the application from within itself should be skipped. __We need to define those flags, 1) for per-system and 2) per-user configuration and 3) ENV__ (similar to how the old `desktopintegration` script was set up not to interfere with `appimaged`) 
+* Do not bother the user with updates directly as the first thing when the application is launched. When opening an application for the first time, users should see something meaningful to give a positive impression and show immediately what the application is all about (after all, we are automatically taking a screenshot of what your application shows directly after it has been launched for AppImageHub)
+* Ask the user for permission before doing version checks. Many open source users value privacy highly and don't appreciate the "phone home" aspect of forced version checks, which effectively are a form of tracking
+* The update should ideally be nicely integrated into the GUI of your application, using whatever GUI toolkit you are using. We are interested in getting libraries for popular GUI toolkits like Qt, Gkt+ 2 and 3, WxWidgets, etc. - so if you implement this, please share with the world
+* During the update process, your application should remain fully usable (this works because the original file is not changed by the update process; instead a new file with the new version is placed next to the original one)
 
 ## Using libappimageupdate to Provide a Native Update User Interface
 
-Since the rewrite of AppImageUpdate in modern C++11, the software architecture has been changed: The core functionality was moved to a library with a clean API, for which several frontend user applications for standalone use have been developed. These are AppImageUpdate, a GUI app for updating AppImages, and appimageupdatetool, a more feature complete CLI tool exposing most of libappimageupdate's API to the command line, while setting sane defaults for the use case of managing external AppImages.
+Since the rewrite of AppImageUpdate in modern C++11, the software architecture has been changed: The core functionality was moved to a library with a clean API, for which several frontend user applications for standalone use have been developed. These are `AppImageUpdate`, a GUI app for updating AppImages, and `appimageupdatetool`, a more feature complete CLI tool exposing most of libappimageupdate's API to the command line, while setting sane defaults for the use case of managing external AppImages.
 
-There is a guide on using libappimageupdate in an app store like scenario, where the task is to update AppImages downloaded and managed by the store. If there are enough people showing interest in a guide dedicated to using it for self-updating, such a guide might follow with detailed instructions. However, most of the other guide applies to this scenario as well. Just beware to use the value of the `APPIMAGE` environment variable to initialize the `appimage::update::Updater` class, e.g., by `appimage::update::Updater updater(getenv("APPIMAGE"))` (but you should really add some error handling to that).
+There is a guide on using `libappimageupdate` in an app center (e.g., OCS-Store app, NX Software Center) like scenario, where the task is to update AppImages downloaded and managed by through the app center.
 
+If there are enough people showing interest in a guide dedicated to using it for self-updating applications, such a guide might follow with detailed instructions. However, most of the other guide applies to this scenario as well. Just beware to use the value of the `APPIMAGE` environment variable to initialize the `appimage::update::Updater` class, e.g., by `appimage::update::Updater updater(getenv("APPIMAGE"))` (but you should really add some error handling to that).
 
 ## Using the existing AppImageUpdate User Interfaces to perform updates
 
-As mentioned previously, there's a few frontends to libappimageupdate whose primary purpose is to update other AppImages. When parametrized correctly, those tools can be used for self updates as well.
+As mentioned previously, there's a few frontends to `libappimageupdate` other AppImages. When parametrized correctly, those tools can be used for self updates as well.
 
-To do so, you need to embed either `appimageupdatetool*.AppImage` (for CLI applications) or `AppImageUpdate*.AppImage` into your own AppImage. Similar to using libappimageupdate, the file path parameter needs to be set to the value of the environment variable `APPIMAGE`. Since in this scenario, the subprocess interface is used instead of having to use a C++ library, this method can be used for tools of all kinds, and is not bound to a single language (or, actually, ABI type).
+To do so, you need to embed either `appimageupdatetool*.AppImage` (for CLI applications) or `AppImageUpdate*.AppImage` into your own AppImage. __Instead of nesting these AppImages into your AppDir (which is possible), it may be preferred to extract them into your AppDir (see below)__. Similar to using `libappimageupdate`, the file path parameter needs to be set to the value of the environment variable `APPIMAGE`. Since in this scenario, the subprocess interface is used instead of having to use a C++ library, this method can be used for tools of all kinds, and is not bound to a single language (or, actually, ABI type).
 
-Both AppImageUpdate and appimageupdatetool provide an easy to use update check. Just call those apps with the `-j` flag, and watch the exit code. If it exits with return value 0, the update check succeeded, and there is no newer version available. Status 1 means that the update check succeeded, and an update is available. Any other return code can be considered an error while trying to check for changes.
+Both `AppImageUpdate` and `appimageupdatetool` provide an easy to use update check. Just call those apps with the `-j` flag, and watch the exit code. If it exits with return value 0, the update check succeeded, and there is no newer version available. Status 1 means that the update check succeeded, and an update is available. Any other return code can be considered an error while trying to check for changes.
 
-When there is an update available, your main application should exit and instead start AppImageUpdate or appimageupdatetool as previously described. To do so, it is recommended to use the language's implementation of `exec`, e.g., by calling `exec AppImageUpdate*.AppImage $APPIMAGE` in a shell script.
+When there is an update available, your main application __does not need to exit__ but can start `AppImageUpdate` or `appimageupdatetool` as previously described. _The user can continue using your application while it is updated, which is an important aspect of the desired user experience._ To do so, it is recommended to use the language's implementation of `exec`, e.g., by calling `exec AppImageUpdate*.AppImage $APPIMAGE` in a shell script.
 
 Please note that putting AppImages into other AppImages is likely to break use of the extracted AppImage in situations where FUSE is not available (e.g., an unprivileged Docker container, where extracting an AppImage is a secure and unproblematic alternative to adding privileges to a container), as the AppImageUpdate AppImages still depend on FUSE. If your AppImage shall work in such situations after having been extracted, you should consider extracting `AppImageUpdate*.AppImage` resp. `appimageupdatetool*.AppImage` in a location inside the AppDir that you can locate relative to your main binary.
