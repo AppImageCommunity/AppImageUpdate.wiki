@@ -20,6 +20,8 @@ If you paid close attention, you'll already start to draw two conclusions:
 1. AppImages do not seem to require the use of the *.AppImage* filename suffix!
 1. AppImages seem to work even when called via symbolic links!
 
+Let's see.
+
 ---- 
 
 
