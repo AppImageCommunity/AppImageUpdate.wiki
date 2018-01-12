@@ -101,7 +101,7 @@ Param **`-j`**:  *(out_j is empty)*
 
 Now run an update process:
 
-    $> appimageupdatetool ~/AppImages/zsync2-105-7fd1caa-x86_64.AppImage  ; echo $?
+    $> time appimageupdatetool ~/AppImages/zsync2-105-7fd1caa-x86_64.AppImage  ; echo $?
     
     Checking for updates...
     Fetching release information for tag "continuous" from GitHub API.
@@ -125,20 +125,34 @@ Now run an update process:
     zsync2: used 2398208 local, fetched 0
     100.00% done (2.29 of 2.29 MiB)...
     Update successful. New file created: /home/kp/AppImages/zsync2-106-817978a-x86_64.AppImage
+
+    real    0m4.819s
+    user    0m0.216s
+    sys     0m0.052s
+
     0
 
-Yes, I had *zsync2-106-817978a-x86_64.AppImage* already locally available -- hence the four lines   
+Less than 5 seconds!
+
+But of course, this "fast" run had a reason, as you can easily see: Yes, I had *zsync2-106-817978a-x86_64.AppImage* already locally available -- hence the four lines:   
 *"zsync2: /home/kp/AppImages/zsync2-106-817978a-x86_64.AppImage found, using as seed file"*,   
 *"zsync2: Reading seed file: /home/kp/AppImages/zsync2-106-817978a-x86_64.AppImage"*,   
 *"zsync2: Usable data from seed files: 100.000000%"* and   
 *"zsync2: used 2398208 local, fetched 0"*.
 
+Why did I do this? I wanted to see if I could fool the tool and trick it into running an update which was very obviously not necessary. But the tool isn't THAT stupid...
+
 ## Second round for update process
 
-Last I remove the existing, most up to date *zsync2-106-817978a-x86_64.AppImage*. We should now see the update process when it *really* does some heavy lifting:
+Last I remove the existing, most up to date *zsync2-106-817978a-x86_64.AppImage*.
 
     $> rm -rf zsync2-106-817978a-x86_64.AppImage
-    $> appimageupdatetool ~/AppImages/zsync2-105-7fd1caa-x86_64.AppImage ; echo $?
+
+We should now see the update process when it *really* has to do some heavy lifting. This last piece of the walkthrough is what you normally do for any existing AppImage you have. The initial checks, run with *`-j`* and *`-d`*, were only out of pure curiosity. The first update run (while the requested newest version was already present) was additional curiosity....
+
+The *real* update is simpler, faster and more efficient. It takes less than half a minute:
+
+    $> time appimageupdatetool ~/AppImages/zsync2-105-7fd1caa-x86_64.AppImage ; echo $?
     
     Checking for updates...
     Fetching release information for tag "continuous" from GitHub API.
@@ -162,6 +176,11 @@ Last I remove the existing, most up to date *zsync2-106-817978a-x86_64.AppImage*
     zsync2: used 1169408 local, fetched 1228208
     100.00% done (2.29 of 2.29 MiB)...
     Update successful. New file created: /home/kp/AppImages/zsync2-106-817978a-x86_64.AppImage
+
+    real    0m22.792s
+    user    0m0.276s
+    sys     0m0.104s
+
     0
 
 
