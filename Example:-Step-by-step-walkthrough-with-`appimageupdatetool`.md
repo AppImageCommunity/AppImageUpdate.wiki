@@ -2,7 +2,7 @@
 
 ----
 
-This is a step by step walkthrough about the usage of *`appimageupdatetool`*. That tool is for the command line only. (It has a sibling tool though which has a graphical user interface, called *`AppImageUpdate`*.) Of course it also [ships as an AppImage!](https://github.com/AppImage/AppImageUpdate/releases/). However, when I downloaded it, I immediately renamed it from *`appimageupdatetool-185-1c72f3b-x86_64.AppImage`* to a shorter name I prefer for typing in the terminal, *`aiut`*.
+This is a step by step walkthrough about the usage of *`appimageupdatetool`*. That tool is for the command line only. (It has a sibling tool though which has a graphical user interface, called *`AppImageUpdate`*.) Of course it also [ships as an AppImage!](https://github.com/AppImage/AppImageUpdate/releases/) However, when I downloaded it, I immediately renamed it from *`appimageupdatetool-185-1c72f3b-x86_64.AppImage`* to a shorter name I prefer for typing in the terminal, *`aiut`*.
 
     wget  https://github.com/AppImage/AppImageUpdate/releases/download/continuous/appimageupdatetool-185-1c72f3b-x86_64.AppImage -O ~/bin/aiut
     chmod +x ~/bin/aiut      # Make it executable !
