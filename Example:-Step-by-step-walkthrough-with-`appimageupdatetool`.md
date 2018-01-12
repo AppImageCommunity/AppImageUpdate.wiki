@@ -9,7 +9,7 @@ This is a step by step walkthrough about the usage of *`appimageupdatetool`*. Th
 
 In my following protocol, I captured as much details as possible -- so be patient...
 
-To not confuse readers too much about my shorthand naming of the tool, I also created a symlink named *`appimageupdatetool*, which I will use for this walkthrough:
+To not confuse readers too much about my shorthand naming of the tool, I also created a symlink named *`appimageupdatetool`*, which I will use for this walkthrough:
 
     ln -s aiut ~/bin/appimageupdatetool
 
