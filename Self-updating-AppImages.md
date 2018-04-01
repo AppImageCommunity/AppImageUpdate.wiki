@@ -28,6 +28,8 @@ However, this variant has a few disadvantages that should be considered before i
 
 We recommend to ask the user whether the application should search for updates whenever the application detects that a) a large timespan has passed since it was built, or b) if it encounters issues
 
+__NOTE:__ Ideally, please __don't__ ask the user whether the application should search for updates directly when the application is launched for the first time. This gives a bad impression. Usually people want to look at the application when it is launched for the first time, and an update nag screen just gets in their way. Also, automatic screenshots for AppImageHub are not giving the best impression when all they show is an update nag screen. At least do this only on the _second_ launch of the application, or when the user _quits_ the application.
+
 ## User Controlled Updates
 
 A more user friendly approach is to inform a user about a new version and ask them whether to perform the update or not. Whenever a user decides to click OK, it is *their* decision, resulting in them being more willing to wait for the update to complete before getting distracted.
