@@ -16,7 +16,7 @@ If you have such a use case, feel free to write up a guide and add it to this pa
 
 Any contribution is highly appreciated!
 
-# Moved to https://github.com/AppImage/docs.appimage.org/blob/master/source/packaging-guide/updates.md
+# Moved to https://docs.appimage.org/packaging-guide/optional/updates.html
 
 ## Conclusion
 
